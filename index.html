@@ -39,7 +39,14 @@ a{color:var(--accent);text-underline-offset:3px}
 :focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:4px}
 h1,h2,h3{margin:0}
 .sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
-.no-js .pick{display:none}
+.no-js .pick,.no-js .lang{display:none}
+/* Preklop jezika SL / EN */
+.top .wrap{position:relative}
+.lang{position:absolute;top:2px;right:20px;display:flex;padding:3px;border:1px solid var(--line);border-radius:999px}
+.lang button{min-width:44px;min-height:36px;padding:0 10px;border:0;border-radius:999px;background:none;color:var(--muted);font:inherit;font-size:14px;font-weight:600;letter-spacing:.04em;cursor:pointer;
+  -webkit-tap-highlight-color:transparent;transition:background-color 150ms ease,color 150ms ease}
+.lang button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+@media (hover:hover) and (pointer:fine){.lang button[aria-pressed="false"]:hover{color:var(--ink)}}
 .logo{display:block;color:var(--ink);fill:currentColor}
 
 /* Glava */
@@ -183,6 +190,10 @@ noscript p{color:var(--muted);padding:24px 0}
 <header class="top">
   <div class="wrap">
     <h1 class="sr">Kavka bar Kranj</h1>
+    <div class="lang" role="group" aria-label="Jezik / Language">
+      <button type="button" data-lang="sl" aria-pressed="true" lang="sl">SL</button>
+      <button type="button" data-lang="en" aria-pressed="false" lang="en">EN</button>
+    </div>
     <svg class="logo lockup" aria-hidden="true"><use href="#lockup"/></svg>
     <p class="tagline">Kava, craft pivo in topel kotiček v starem mestnem jedru Kranja.</p>
     <div class="meta">
@@ -482,8 +493,78 @@ var EVENTS = [
 ];
 /* ============================ konec vsebine ============================ */
 
+/* ---------- Angleški prevod ----------
+   Ključ je slovensko besedilo točno tako, kot je na strani, vrednost je angleški prevod.
+   Česar ni v seznamu (npr. imena znamk), ostane enako v obeh jezikih.
+   Nov izdelek: dodaj vrstico "Slovensko ime": "English name", */
+var EN = {
+  // glava, navigacija, deli strani
+  "Kava, craft pivo in topel kotiček v starem mestnem jedru Kranja.": "Coffee, craft beer and a cosy corner in Kranj's old town.",
+  "zemljevid": "map",
+  "Topli napitki": "Hot drinks", "Hrana": "Food", "Brez alkohola": "Soft drinks", "Piva": "Beer", "Vina": "Wine",
+  "Koktajli": "Cocktails", "Žganice": "Spirits", "Naslov in čas": "Address & hours", "Dogodki": "Events",
+  "Dogodki v Kavki": "Events at Kavka",
+  "Ne veš, kaj bi? Pusti, da izbere Kavka.": "Can't decide? Let Kavka choose.",
+  "Izberi mi pijačo": "Pick me a drink", "Izberi znova": "Pick again", "Pokaži v meniju": "Show in menu",
+  "Vse cene vsebujejo DDV.": "All prices include VAT.",
+  "Obišči nas": "Visit us", "Naslov": "Address", "Odpri v zemljevidu": "Open in maps", "Delovni čas": "Opening hours",
+  "Ponedeljek": "Monday", "Torek": "Tuesday", "Sreda": "Wednesday", "Četrtek": "Thursday", "Petek": "Friday",
+  "Sobota": "Saturday", "Nedelja": "Sunday", "Nedelja in prazniki": "Sundays & holidays", "danes": "today",
+  "Kategorije menija": "Menu categories", "Nazaj na prve kategorije": "Back to first categories", "Več kategorij": "More categories",
+  // topli napitki
+  "Kava": "Coffee",
+  "Kava z mlekom": "Coffee with milk", "Kava s smetano": "Coffee with whipped cream",
+  "Bela kava": "Caffè latte", "Bela kava s smetano": "Caffè latte with whipped cream",
+  "Kava z riževim mlekom": "Coffee with rice milk", "Bela kava z riževim mlekom": "Caffè latte with rice milk",
+  "Ječmenova kava": "Barley coffee", "Ječmenova kava z mlekom": "Barley coffee with milk",
+  "Ječmenova bela kava": "Barley latte", "Ječmenova kava z riževim mlekom": "Barley coffee with rice milk",
+  "Brez kofeina": "Decaf", "Brezkofeinska kava": "Decaf coffee", "Brezkofeinska kava z mlekom": "Decaf coffee with milk",
+  "Brezkofeinska kava s smetano": "Decaf coffee with whipped cream", "Brezkofeinska bela kava": "Decaf caffè latte",
+  "Brezkofeinska bela kava z riževim mlekom": "Decaf caffè latte with rice milk",
+  "Ledenjača": "Ledenjača (iced coffee)", "Ledenjača z mlekom": "Ledenjača with milk", "Ledenjača z riževim mlekom": "Ledenjača with rice milk",
+  "Latte, kakav in čokolada": "Lattes, cocoa and hot chocolate",
+  "Chai, matcha z riževim mlekom": "Chai, matcha with rice milk",
+  "Kakav": "Cocoa", "Kakav s smetano": "Cocoa with whipped cream",
+  "Vroča čokolada": "Hot chocolate", "Vroča čokolada s smetano": "Hot chocolate with whipped cream",
+  "Vroča čokolada z riževim mlekom": "Hot chocolate with rice milk",
+  "Čaj, kuhano vino in grog": "Tea, mulled wine and grog",
+  "Čaj": "Tea", "Čaj z medom": "Tea with honey", "Čaj z mlekom ali limono": "Tea with milk or lemon", "Kuhano vino": "Mulled wine",
+  // hrana
+  "Rogljiček": "Croissant", "Vafel": "Waffle", "Presta": "Pretzel", "Sladoled": "Ice cream", "kepica": "one scoop",
+  "Ledena kava": "Iced coffee with ice cream",
+  // brez alkohola
+  "Limonada": "Lemonade", "Limonada z okusom": "Flavoured lemonade", "Juice 100 %": "100 % juice",
+  "Sok Vipi": "Vipi juice", "jabolko, pomaranča": "apple, orange", "Ledeni čaj Vipi": "Vipi iced tea",
+  "Kola, Ora, tonik, bitter lemon": "Cola, Ora, tonic, bitter lemon", "Kokosova voda": "Coconut water",
+  "mate čaj": "mate tea", "Radenska": "Radenska sparkling water", "Voda": "Still water",
+  // piva
+  "Točeno pivo Crazy Duck": "Crazy Duck draught beer",
+  "na pipi sezonsko (lager, IPA, pale ale)": "seasonal on tap (lager, IPA, pale ale)",
+  "svetlo, temno, pšenično": "lager, dark, wheat", "temno": "dark", "Brezalkoholna piva": "Alcohol-free beer",
+  // vina
+  "Na kozarec": "By the glass", "Hišno Krasno belo": "House white (Krasno)", "Hišno Krasno rdeče": "House red (Krasno)",
+  "Curioso Kristančič belo": "Curioso Kristančič white", "Curioso Kristančič rdeče": "Curioso Kristančič red",
+  "Peneče": "Sparkling", "Penina": "Penina (Slovenian sparkling wine)",
+  "Špricer": "Spritzer (wine + soda water)", "Špricer 1 + 1": "Spritzer 1 + 1", "Špricer 1 + 2": "Spritzer 1 + 2", "Špricer 2 + 1": "Spritzer 2 + 1",
+  // koktajli, gin
+  "Mimoza": "Mimosa", "+ tonik": "+ tonic",
+  // žganice
+  "Domača žganja in likerji": "Slovenian brandies and liqueurs",
+  "Viljamovka": "Viljamovka (pear brandy)", "Brinjevec": "Brinjevec (juniper brandy)",
+  "Pelinkovec": "Pelinkovec (wormwood liqueur)", "Borovničevec": "Borovničevec (blueberry liqueur)",
+  "Travarica": "Travarica (herbal brandy)", "Sadjevec": "Sadjevec (fruit brandy)",
+  "Čili medica": "Chili honey liqueur", "Lešnik": "Hazelnut liqueur", "Ingver": "Ginger liqueur", "Ostalo": "Other",
+  // dogodki
+  "Razstava": "Exhibition", "Koncert": "Concert", "Kviz": "Quiz", "Zabava": "Party", "Degustacija": "Tasting",
+  "Vstop prost": "Free entry", "Večer z DJ-em.": "DJ set in the evening.",
+  "Prihajajoči dogodki": "Upcoming events", "Danes": "Today", "Jutri": "Tomorrow", "Pokaži manj": "Show less"
+};
+var LANG = "sl";
+function T(s){ return (LANG === "en" && s && EN[s]) || s; }
+
 var DAYS = ["Nedelja","Ponedeljek","Torek","Sreda","Četrtek","Petek","Sobota"];
 var DAYS_ACC = ["nedeljo","ponedeljek","torek","sredo","četrtek","petek","soboto"];
+var DAYS_EN = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
 var ORDER = [1,2,3,4,5,6,0];
 var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
@@ -586,18 +667,21 @@ function shift(dt, n){ var x = new Date(dt.getFullYear(), dt.getMonth(), dt.getD
 
 function status(now){
   var known = ORDER.some(function(d){ return HOURS[d]; });
-  if (!known) return {open:false, text:"Delovni čas se dopolni"};
+  var en = LANG === "en";
+  if (!known) return {open:false, text: en ? "Opening hours coming soon" : "Delovni čas se dopolni"};
   var d = dayKey(now), t = now.getHours()*60 + now.getMinutes();
   var y = span(dayKey(shift(now, -1)));
-  if (y && y.c > 1440 && t + 1440 < y.c) return {open:true, text:"Odprto do " + y.to};
+  if (y && y.c > 1440 && t + 1440 < y.c) return {open:true, text:(en ? "Open until " : "Odprto do ") + y.to};
   var td = span(d);
-  if (td && t >= td.o && t < td.c) return {open:true, text:"Odprto do " + td.to};
-  if (td && t < td.o) return {open:false, text:"Zaprto, odpremo ob " + td.from};
+  if (td && t >= td.o && t < td.c) return {open:true, text:(en ? "Open until " : "Odprto do ") + td.to};
+  if (td && t < td.o) return {open:false, text:(en ? "Closed, opens at " : "Zaprto, odpremo ob ") + td.from};
   for (var i = 1; i <= 7; i++){
     var nx = shift(now, i), s = span(dayKey(nx));
-    if (s) return {open:false, text:"Zaprto, odpremo " + (i === 1 ? "jutri" : "v " + DAYS_ACC[nx.getDay()]) + " ob " + s.from};
+    if (s) return {open:false, text: en
+      ? "Closed, opens " + (i === 1 ? "tomorrow" : "on " + DAYS_EN[nx.getDay()]) + " at " + s.from
+      : "Zaprto, odpremo " + (i === 1 ? "jutri" : "v " + DAYS_ACC[nx.getDay()]) + " ob " + s.from};
   }
-  return {open:false, text:"Delovni čas se dopolni"};
+  return {open:false, text: en ? "Opening hours coming soon" : "Delovni čas se dopolni"};
 }
 function paintStatus(){
   var s = status(new Date());
@@ -608,7 +692,8 @@ function paintHours(){
   var tr = document.querySelector('#hours tr[data-day="' + dayKey(new Date()) + '"]');
   if (!tr) return;
   tr.className = "today";
-  tr.firstChild.appendChild(el("span", "today-tag", "danes"));
+  var tag = el("span", "today-tag", "danes");
+  tr.firstChild.appendChild(tag);
 }
 
 /* ---------- Kavka izbere ---------- */
@@ -622,15 +707,17 @@ var drinks = [].map.call(document.querySelectorAll("#menu .cat:not([data-skip]) 
 });
 var last = null, busy = false;
 
-function label(m){ return m.n + (m.d ? " (" + m.d + ")" : ""); }
-function showPick(m){
+function label(m){ return T(m.n) + (m.d ? " (" + T(m.d) + ")" : ""); }
+var shown = null;
+function showPick(m, quiet){
+  shown = m;
   pickOut.classList.remove("busy");
   pickOut.removeAttribute("aria-busy");
   pickOut.textContent = "";
   pickOut.appendChild(el("strong", null, label(m)));
   var s = m.s[0];
   pickOut.appendChild(el("span", "pv", (s[0] ? s[0] + ", " : "") + s[1] + " €"));
-  var a = el("a", null, "Pokaži v meniju"); a.href = "#" + m.id;
+  var a = el("a", null, T("Pokaži v meniju")); a.href = "#" + m.id;
   a.addEventListener("click", function(e){
     e.preventDefault();
     var li = document.getElementById(m.id); if (!li) return;
@@ -642,8 +729,9 @@ function showPick(m){
     li._hl = setTimeout(function(){ li.classList.remove("hl"); }, 1800);
   });
   pickOut.appendChild(a);
-  pickBtn.textContent = "Izberi znova";
+  pickBtn.textContent = T("Izberi znova");
   busy = false;
+  if (quiet) return;   // ob preklopu jezika samo prevedi, brez premika in animacije
   // Če rezultat pade pod rob zaslona, se stran pomakne toliko, da je viden v celoti
   var r = pickOut.getBoundingClientRect();
   if (r.bottom > window.innerHeight){
@@ -676,7 +764,7 @@ pickBtn.addEventListener("click", function(){
     var r;
     do { r = drinks[Math.floor(Math.random()*drinks.length)]; } while (drinks.length > 2 && (r === prev || r === choice));
     prev = r;
-    pickOut.textContent = r.n;
+    pickOut.textContent = T(r.n);
     setTimeout(tick, STEPS[n++]);
   })();
 });
@@ -685,15 +773,19 @@ pickBtn.addEventListener("click", function(){
 var WD = ["ned","pon","tor","sre","čet","pet","sob"];
 var MO = ["jan","feb","mar","apr","maj","jun","jul","avg","sep","okt","nov","dec"];
 var MO_GEN = ["januarja","februarja","marca","aprila","maja","junija","julija","avgusta","septembra","oktobra","novembra","decembra"];
+var WD_EN = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+var MO_EN = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+function evDesc(e){ return LANG === "en" && e.d_en ? e.d_en : T(e.d); }
 function evDate(e){ var p = e.date.split("-"); return new Date(+p[0], +p[1]-1, +p[2]); }
 function poster(e){
   var a = el("a", "ev-poster"); a.href = e.img; a.target = "_blank"; a.rel = "noopener";
-  var im = el("img"); im.src = e.img; im.alt = "Plakat: " + e.title; im.loading = "lazy"; im.decoding = "async";
+  var im = el("img"); im.src = e.img; im.alt = (LANG === "en" ? "Poster: " : "Plakat: ") + e.title; im.loading = "lazy"; im.decoding = "async";
   a.appendChild(im);
   return a;
 }
 function paintEvents(){
   var box = document.getElementById("events");
+  box.textContent = "";
   var today = new Date(); today.setHours(0,0,0,0);
   var list = EVENTS.filter(function(e){ return evDate(e) >= today; })
     .sort(function(a,b){ return (a.date + (a.time||"")).localeCompare(b.date + (b.time||"")); });
@@ -704,13 +796,15 @@ function paintEvents(){
   var f = list[0], fd = evDate(f), diff = Math.round((fd - today) / 86400000);
   var art = el("article", "ev-feature");
   var when = el("p", "when");
-  if (diff <= 1) when.appendChild(el("span", "rel", diff === 0 ? "Danes" : "Jutri"));
-  when.appendChild(document.createTextNode(DAYS[fd.getDay()] + ", " + fd.getDate() + ". " + MO_GEN[fd.getMonth()] + (f.time ? " ob " + f.time : "")));
+  if (diff <= 1) when.appendChild(el("span", "rel", T(diff === 0 ? "Danes" : "Jutri")));
+  when.appendChild(document.createTextNode(LANG === "en"
+    ? DAYS_EN[fd.getDay()] + ", " + fd.getDate() + " " + MO_EN[fd.getMonth()] + (f.time ? " at " + f.time : "")
+    : DAYS[fd.getDay()] + ", " + fd.getDate() + ". " + MO_GEN[fd.getMonth()] + (f.time ? " ob " + f.time : "")));
   art.appendChild(when);
   art.appendChild(el("h3", null, f.title));
-  var fmeta = [f.type, f.entry].filter(Boolean).join(", ");
+  var fmeta = [T(f.type), T(f.entry)].filter(Boolean).join(", ");
   if (fmeta) art.appendChild(el("p", "ev-meta", fmeta));
-  if (f.d) art.appendChild(el("p", "ev-desc", f.d));
+  if (f.d) art.appendChild(el("p", "ev-desc", evDesc(f)));
   if (f.img) art.appendChild(poster(f));
   box.appendChild(art);
 
@@ -719,26 +813,27 @@ function paintEvents(){
   if (!rest.length) return true;
   var SHOW = 3;
   var ul = el("ul", "ev-list"); ul.id = "ev-list";
-  ul.setAttribute("aria-label", "Prihajajoči dogodki");
+  ul.setAttribute("aria-label", T("Prihajajoči dogodki"));
   rest.forEach(function(e, i){
     var d = evDate(e);
     var li = el("li", "ev"); li.tabIndex = -1;
     if (i >= SHOW) li.hidden = true;
     var dt = el("div", "ev-date");
-    dt.appendChild(el("span", "wd", WD[d.getDay()]));
+    dt.appendChild(el("span", "wd", (LANG === "en" ? WD_EN : WD)[d.getDay()]));
     dt.appendChild(el("span", "dn", String(d.getDate())));
-    dt.appendChild(el("span", "mo", MO[d.getMonth()]));
+    dt.appendChild(el("span", "mo", LANG === "en" ? MO_EN[d.getMonth()].slice(0,3) : MO[d.getMonth()]));
     var body = el("div");
     body.appendChild(el("h3", null, e.title));
-    var meta = [e.type, e.time ? "ob " + e.time : "", e.entry].filter(Boolean).join(", ");
+    var meta = [T(e.type), e.time ? (LANG === "en" ? "at " : "ob ") + e.time : "", T(e.entry)].filter(Boolean).join(", ");
     if (meta) body.appendChild(el("p", "ev-meta", meta));
-    if (e.d) body.appendChild(el("p", "ev-desc", e.d));
+    if (e.d) body.appendChild(el("p", "ev-desc", evDesc(e)));
     if (e.img) body.appendChild(poster(e));
     li.appendChild(dt); li.appendChild(body); ul.appendChild(li);
   });
   box.appendChild(ul);
   if (rest.length > SHOW){
-    var more = el("button", "ev-more", "Pokaži vse dogodke (" + list.length + ")");
+    var allTxt = (LANG === "en" ? "Show all events (" : "Pokaži vse dogodke (") + list.length + ")";
+    var more = el("button", "ev-more", allTxt);
     more.type = "button";
     more.setAttribute("aria-expanded", "false");
     more.setAttribute("aria-controls", "ev-list");
@@ -754,7 +849,7 @@ function paintEvents(){
         }
       });
       more.setAttribute("aria-expanded", open ? "false" : "true");
-      more.textContent = open ? "Pokaži vse dogodke (" + list.length + ")" : "Pokaži manj";
+      more.textContent = open ? allTxt : T("Pokaži manj");
       if (!open) ul.children[SHOW].focus();
     });
     box.appendChild(more);
@@ -762,11 +857,58 @@ function paintEvents(){
   return true;
 }
 
+/* ---------- Preklop jezika ---------- */
+var origText = new Map(), origAttr = new Map();
+var META_DESC = document.querySelector('meta[name="description"]');
+var TXT = {
+  sl: {title: document.title, desc: META_DESC ? META_DESC.content : ""},
+  en: {title: "Kavka bar Kranj: menu", desc: "Menu and prices of Kavka bar, Maistrov trg 6, Kranj: coffee, tea, wine, beer, spirits, cocktails and snacks."}
+};
+function translateStatic(){
+  var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {acceptNode: function(n){
+    var p = n.parentNode;
+    if (!n.nodeValue.trim() || !p || p.closest("script,style,#events,#pick-out,#status,.lang,.sr")) return NodeFilter.FILTER_REJECT;
+    return NodeFilter.FILTER_ACCEPT;
+  }});
+  var n;
+  while ((n = walker.nextNode())){
+    if (!origText.has(n)) origText.set(n, n.nodeValue);
+    var sl = origText.get(n), key = sl.trim();
+    n.nodeValue = LANG === "en" && EN[key] ? sl.replace(key, EN[key]) : sl;
+  }
+  [].forEach.call(document.querySelectorAll("[aria-label]:not(.lang)"), function(e){
+    if (!origAttr.has(e)) origAttr.set(e, e.getAttribute("aria-label"));
+    e.setAttribute("aria-label", T(origAttr.get(e)));
+  });
+}
+function setLang(l, save){
+  LANG = l === "en" ? "en" : "sl";
+  document.documentElement.lang = LANG;
+  document.title = TXT[LANG].title;
+  if (META_DESC) META_DESC.content = TXT[LANG].desc;
+  [].forEach.call(document.querySelectorAll(".lang button"), function(b){ b.setAttribute("aria-pressed", String(b.getAttribute("data-lang") === LANG)); });
+  translateStatic();
+  paintStatus();
+  var tag = document.querySelector("#hours .today-tag"); if (tag) tag.textContent = T("danes");
+  if (hasEvents) paintEvents();
+  if (shown && !busy) showPick(shown, true); else if (!shown) pickBtn.textContent = T("Izberi mi pijačo");
+  updateMore();
+  if (save){ try { localStorage.setItem("kavka-lang", LANG); } catch(e){} }
+}
+[].forEach.call(document.querySelectorAll(".lang button"), function(b){
+  b.addEventListener("click", function(){ if (b.getAttribute("data-lang") !== LANG) setLang(b.getAttribute("data-lang"), true); });
+});
+
 var hasEvents = paintEvents();
 render();
 paintStatus();
 paintHours();
 setInterval(paintStatus, 60000);
+
+// Začetni jezik: ?lang=en v naslovu, sicer zadnja izbira tega obiskovalca, sicer slovenščina
+var startLang = (location.search.match(/[?&]lang=(en|sl)/) || [])[1];
+if (!startLang){ try { startLang = localStorage.getItem("kavka-lang"); } catch(e){} }
+if (startLang === "en") setLang("en", false);
 })();
 </script>
 </body>
